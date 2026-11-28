@@ -277,6 +277,9 @@ in
       "gtk-3.0/settings.ini".text = gtkSettingsIni;
       "gtk-4.0/settings.ini".text = gtkSettingsIni;
 
+      # 18. rmpc TUI MPD client custom theme (~/.config/rmpc/themes/dotfiles.ron)
+      "rmpc/themes/dotfiles.ron".text = renderTemplate ../../config/rmpc/themes/dotfiles.ron;
+
       # Live-reload Herdr's running server whenever ~/.config/herdr/config.toml changes
       "herdr/config.toml".onChange = lib.mkIf (
         config.programs.herdr.enable && config.programs.herdr.package != null

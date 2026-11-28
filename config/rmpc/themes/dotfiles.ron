@@ -1,0 +1,103 @@
+#![enable(implicit_some)]
+#![enable(unwrap_newtypes)]
+#![enable(unwrap_variant_newtypes)]
+(
+    default_album_art_path: None,
+    format_tag_separator: " │ ",
+    browser_column_widths: [20, 38, 42],
+    background_color: "@bg@",
+    text_color: "@fg@",
+    header_background_color: "@surface@",
+    modal_background_color: "@surface@",
+    modal_backdrop: true,
+    preview_label_style: (fg: "@amber@"),
+    preview_metadata_group_style: (fg: "@accent@", modifiers: "Bold"),
+    highlighted_item_style: (fg: "@accent@", modifiers: "Bold"),
+    current_item_style: (fg: "@bg@", bg: "@accent@", modifiers: "Bold"),
+    borders_style: (fg: "@surfaceHover@"),
+    highlight_border_style: (fg: "@accent@"),
+    symbols: (
+        song: "󰝚 ",
+        dir: "󰉋 ",
+        playlist: "󰲸 ",
+        marker: "󰄬 ",
+        ellipsis: "…",
+        song_style: (fg: "@fg@"),
+        dir_style: (fg: "@teal@"),
+        playlist_style: (fg: "@lavender@"),
+    ),
+    level_styles: (
+        info: (fg: "@cyan@", bg: "@bg@"),
+        warn: (fg: "@amber@", bg: "@bg@"),
+        error: (fg: "@error@", bg: "@bg@"),
+        debug: (fg: "@green@", bg: "@bg@"),
+        trace: (fg: "@lavender@", bg: "@bg@"),
+    ),
+    progress_bar: (
+        symbols: ["━", "━", "●", "─", "━"],
+        track_style: (fg: "@surfaceHover@"),
+        elapsed_style: (fg: "@accent@"),
+        thumb_style: (fg: "@accent@"),
+        use_track_when_empty: true,
+    ),
+    scrollbar: (
+        symbols: ["│", "█", "▲", "▼"],
+        track_style: (fg: "@surfaceHover@"),
+        ends_style: (fg: "@slate@"),
+        thumb_style: (fg: "@accent@"),
+    ),
+    tab_bar: (
+        active_style: (fg: "@bg@", bg: "@accent@", modifiers: "Bold"),
+        inactive_style: (fg: "@fgMuted@", bg: "@surface@"),
+    ),
+    lyrics: (
+        timestamp: false,
+    ),
+    browser_song_format: [
+        (
+            kind: Group([
+                (kind: Property(Track)),
+                (kind: Text(" ")),
+            ])
+        ),
+        (
+            kind: Group([
+                (kind: Property(Artist)),
+                (kind: Text(" - ")),
+                (kind: Property(Title)),
+            ]),
+            default: (kind: Property(Filename))
+        ),
+    ],
+    song_table_format: [
+        (
+            prop: (kind: Property(Artist), style: (fg: "@teal@"),
+                default: (kind: Text("Unknown"), style: (fg: "@slate@"))
+            ),
+            label_prop: (kind: Text("Artist")),
+            width: "22%",
+        ),
+        (
+            prop: (kind: Property(Title), style: (fg: "@fg@"),
+                default: (kind: Text("Unknown"), style: (fg: "@slate@"))
+            ),
+            label_prop: (kind: Text("Title")),
+            width: "38%",
+        ),
+        (
+            prop: (kind: Property(Album), style: (fg: "@fgMuted@"),
+                default: (kind: Text("Unknown Album"), style: (fg: "@slate@"))
+            ),
+            label_prop: (kind: Text("Album")),
+            width: "28%",
+        ),
+        (
+            prop: (kind: Property(Duration), style: (fg: "@amber@"),
+                default: (kind: Text("-"))
+            ),
+            label_prop: (kind: Text("Duration")),
+            width: "12%",
+            alignment: Right,
+        ),
+    ],
+)

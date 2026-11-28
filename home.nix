@@ -3,6 +3,7 @@
 {
   imports = [
     ./modules/dotfiles.nix
+    ./modules/noctalia.nix
     ./modules/packages.nix
     ./modules/theme
   ];
