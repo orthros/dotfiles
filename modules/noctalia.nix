@@ -629,6 +629,37 @@ let
     match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
     blur_optimized = false
 
+    # Persistent workspaces 1-10 across all dynamic outputs so Mod+1..0 can jump directly
+    [[workspace]]
+    name = "1"
+
+    [[workspace]]
+    name = "2"
+
+    [[workspace]]
+    name = "3"
+
+    [[workspace]]
+    name = "4"
+
+    [[workspace]]
+    name = "5"
+
+    [[workspace]]
+    name = "6"
+
+    [[workspace]]
+    name = "7"
+
+    [[workspace]]
+    name = "8"
+
+    [[workspace]]
+    name = "9"
+
+    [[workspace]]
+    name = "10"
+
     [hot_corners.top_left]
     enabled = true
     delay_ms = 500
@@ -745,6 +776,7 @@ in
             style = "minimal";
             show_labels = true;
             label_source = "id";
+            hide_when_empty = true;
             focused_color = "primary";
             occupied_color = "on_surface_variant";
             empty_color = "outline_variant";
