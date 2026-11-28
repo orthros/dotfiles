@@ -9,7 +9,6 @@ let
   theme = config.dotfiles.theme;
   cfg = config.dotfiles.desktop;
   stripHash = c: lib.removePrefix "#" c;
-  noctaliaBin = lib.getExe config.programs.noctalia.package;
   wallpaperPath = "${config.xdg.configHome}/wallpapers/cherry_blossoms.jpg";
 
   swayOutputScaleConfig = lib.concatStringsSep "\n" (
@@ -101,24 +100,24 @@ let
         "exec sh -c 'if ! systemctl --user cat sway-session.target >/dev/null 2>&1; then mako & swayidle -w timeout 300 \"swaylock\" timeout 600 \"swaymsg \\\"output * power off\\\"\" resume \"swaymsg \\\"output * power on\\\"\" before-sleep \"swaylock\" lock \"swaylock\" & fi'"
       ]
       [
-        "set $menu ${noctaliaBin} msg panel-toggle launcher"
-        "set $locker ${noctaliaBin} msg session lock"
-        "bindsym XF86AudioRaiseVolume exec ${noctaliaBin} msg volume-up"
-        "bindsym XF86AudioLowerVolume exec ${noctaliaBin} msg volume-down"
-        "bindsym XF86AudioMute exec ${noctaliaBin} msg volume-mute"
-        "bindsym XF86AudioMicMute exec ${noctaliaBin} msg mic-mute"
-        "bindsym XF86MonBrightnessUp exec ${noctaliaBin} msg brightness-up"
-        "bindsym XF86MonBrightnessDown exec ${noctaliaBin} msg brightness-down"
-        "bindsym Print exec ${noctaliaBin} msg screenshot-fullscreen"
-        "bindsym $mod+Print exec ${noctaliaBin} msg screenshot-region"
-        "bindsym Shift+Print exec ${noctaliaBin} msg screenshot-region"
+        "set $menu noctalia msg panel-toggle launcher"
+        "set $locker noctalia msg session lock"
+        "bindsym XF86AudioRaiseVolume exec noctalia msg volume-up"
+        "bindsym XF86AudioLowerVolume exec noctalia msg volume-down"
+        "bindsym XF86AudioMute exec noctalia msg volume-mute"
+        "bindsym XF86AudioMicMute exec noctalia msg mic-mute"
+        "bindsym XF86MonBrightnessUp exec noctalia msg brightness-up"
+        "bindsym XF86MonBrightnessDown exec noctalia msg brightness-down"
+        "bindsym Print exec noctalia msg screenshot-fullscreen"
+        "bindsym $mod+Print exec noctalia msg screenshot-region"
+        "bindsym Shift+Print exec noctalia msg screenshot-region"
         "# Bar provided by Noctalia shell service"
-        "bindsym Ctrl+Space exec ${noctaliaBin} msg notification-clear-active"
-        "bindsym Ctrl+Shift+Space exec ${noctaliaBin} msg notification-clear-history"
+        "bindsym Ctrl+Space exec noctalia msg notification-clear-active"
+        "bindsym Ctrl+Shift+Space exec noctalia msg notification-clear-history"
         "# Wallpaper managed by Noctalia shell service"
         "# Clipboard history managed by Noctalia shell service"
         ""
-        "bindsym $mod+p exec ${noctaliaBin} msg panel-toggle clipboard"
+        "bindsym $mod+p exec noctalia msg panel-toggle clipboard"
         "# Notifications, idle, and lockscreen managed by Noctalia shell service"
       ]
       baseSwayConfig
@@ -131,8 +130,8 @@ let
 
     $mod = SUPER
     $term = alacritty
-    $menu = ${noctaliaBin} msg panel-toggle launcher
-    $locker = ${noctaliaBin} msg session lock
+    $menu = noctalia msg panel-toggle launcher
+    $locker = noctalia msg session lock
 
     # Synchronize Wayland session environment (systemd + D-Bus) and start noctalia
     exec-once = sh -c 'systemctl --user import-environment DISPLAY WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP; dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP 2>/dev/null || true; busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true; systemctl --user start sway-session.target 2>/dev/null || true'
@@ -244,7 +243,7 @@ let
     bind = $mod, L, exec, $locker
     bind = $mod, I, exec, google-chrome-stable --incognito
     bind = $mod, G, exec, google-chrome-stable
-    bind = $mod, P, exec, ${noctaliaBin} msg panel-toggle clipboard
+    bind = $mod, P, exec, noctalia msg panel-toggle clipboard
 
     # Reload / restart / exit
     bind = $mod SHIFT, C, exec, hyprctl reload
@@ -329,21 +328,21 @@ let
     submap = reset
 
     # Audio & brightness controls via Noctalia OSD
-    bindel = , XF86AudioRaiseVolume, exec, ${noctaliaBin} msg volume-up
-    bindel = , XF86AudioLowerVolume, exec, ${noctaliaBin} msg volume-down
-    bindl = , XF86AudioMute, exec, ${noctaliaBin} msg volume-mute
-    bindl = , XF86AudioMicMute, exec, ${noctaliaBin} msg mic-mute
-    bindel = , XF86MonBrightnessUp, exec, ${noctaliaBin} msg brightness-up
-    bindel = , XF86MonBrightnessDown, exec, ${noctaliaBin} msg brightness-down
+    bindel = , XF86AudioRaiseVolume, exec, noctalia msg volume-up
+    bindel = , XF86AudioLowerVolume, exec, noctalia msg volume-down
+    bindl = , XF86AudioMute, exec, noctalia msg volume-mute
+    bindl = , XF86AudioMicMute, exec, noctalia msg mic-mute
+    bindel = , XF86MonBrightnessUp, exec, noctalia msg brightness-up
+    bindel = , XF86MonBrightnessDown, exec, noctalia msg brightness-down
 
     # Screenshots via Noctalia
-    bind = , Print, exec, ${noctaliaBin} msg screenshot-fullscreen
-    bind = $mod, Print, exec, ${noctaliaBin} msg screenshot-region
-    bind = SHIFT, Print, exec, ${noctaliaBin} msg screenshot-region
+    bind = , Print, exec, noctalia msg screenshot-fullscreen
+    bind = $mod, Print, exec, noctalia msg screenshot-region
+    bind = SHIFT, Print, exec, noctalia msg screenshot-region
 
     # Notification dismissal via Noctalia
-    bind = CTRL, space, exec, ${noctaliaBin} msg notification-clear-active
-    bind = CTRL SHIFT, space, exec, ${noctaliaBin} msg notification-clear-history
+    bind = CTRL, space, exec, noctalia msg notification-clear-active
+    bind = CTRL SHIFT, space, exec, noctalia msg notification-clear-history
 
     # Clamshell mode
     bindl = , switch:on:Lid Switch, exec, hyprctl keyword monitor "eDP-1, disable"
@@ -360,7 +359,7 @@ let
     # Umbriel configuration matching Sway/Hyprland keybindings & Noctalia Shell integration
 
     [general]
-    autostart = ["${noctaliaBin}"]
+    autostart = ["noctalia"]
     mod_key = "Super"
     xwayland = true
     show_cheatsheet = false
@@ -459,14 +458,14 @@ let
     [keybinds]
     # Application & session bindings
     "Mod+Return" = { action = "spawn alacritty", repeat = false }
-    "Mod" = { action = "spawn ${noctaliaBin} msg panel-toggle launcher", repeat = false }
-    "Mod+D" = { action = "spawn ${noctaliaBin} msg panel-toggle launcher", repeat = false }
+    "Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+    "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
     "Mod+Shift+Q" = { action = "window-close", repeat = false }
     "Mod+Q" = { action = "window-close", repeat = false }
-    "Mod+L" = { action = "spawn ${noctaliaBin} msg session lock", repeat = false }
+    "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
     "Mod+I" = { action = "spawn google-chrome-stable --incognito", repeat = false }
     "Mod+G" = { action = "spawn google-chrome-stable", repeat = false }
-    "Mod+P" = { action = "spawn ${noctaliaBin} msg panel-toggle clipboard", repeat = false }
+    "Mod+P" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 
     # Reload / exit / shortcuts inhibit
     "Mod+Shift+C" = { action = "config-reload", repeat = false }
@@ -553,24 +552,24 @@ let
     "submap[resize],Escape" = "submap reset"
 
     # Audio, media, and brightness controls via Noctalia OSD
-    "XF86AudioRaiseVolume" = { action = "spawn ${noctaliaBin} msg volume-up", allow_when_locked = true }
-    "XF86AudioLowerVolume" = { action = "spawn ${noctaliaBin} msg volume-down", allow_when_locked = true }
-    "XF86AudioMute" = { action = "spawn ${noctaliaBin} msg volume-mute", allow_when_locked = true, repeat = false }
-    "XF86AudioMicMute" = { action = "spawn ${noctaliaBin} msg mic-mute", allow_when_locked = true, repeat = false }
-    "XF86AudioPlay" = { action = "spawn ${noctaliaBin} msg media toggle", allow_when_locked = true, repeat = false }
-    "XF86AudioNext" = { action = "spawn ${noctaliaBin} msg media next", allow_when_locked = true }
-    "XF86AudioPrev" = { action = "spawn ${noctaliaBin} msg media previous", allow_when_locked = true }
-    "XF86MonBrightnessUp" = { action = "spawn ${noctaliaBin} msg brightness-up", allow_when_locked = true }
-    "XF86MonBrightnessDown" = { action = "spawn ${noctaliaBin} msg brightness-down", allow_when_locked = true }
+    "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+    "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+    "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+    "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+    "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+    "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+    "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+    "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+    "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
     # Screenshots via Noctalia
-    "Print" = { action = "spawn ${noctaliaBin} msg screenshot-fullscreen", repeat = false }
-    "Mod+Print" = { action = "spawn ${noctaliaBin} msg screenshot-region", repeat = false }
-    "Shift+Print" = { action = "spawn ${noctaliaBin} msg screenshot-region", repeat = false }
+    "Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+    "Mod+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+    "Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 
     # Notification dismissal via Noctalia
-    "Ctrl+Space" = { action = "spawn ${noctaliaBin} msg notification-clear-active", repeat = false }
-    "Ctrl+Shift+Space" = { action = "spawn ${noctaliaBin} msg notification-clear-history", repeat = false }
+    "Ctrl+Space" = { action = "spawn noctalia msg notification-clear-active", repeat = false }
+    "Ctrl+Shift+Space" = { action = "spawn noctalia msg notification-clear-history", repeat = false }
 
     # Mouse wheel workspace navigation
     "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
