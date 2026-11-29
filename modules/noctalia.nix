@@ -444,6 +444,14 @@ let
     [appearance.tab_bar]
     font = "${theme.fontFamily} 10"
 
+    [effects.preset.audio]
+    kind = "border"
+    shader = "effects/border/audio/shader.glsl"
+    animated = false
+
+    [effects]
+    border = "audio"
+
     [layout]
     mode = "dwindle"
     gap = 10
@@ -667,8 +675,11 @@ let
   '';
 
   umbrielConfigForNoctalia = pkgs.runCommand "umbriel-config.toml" { } ''
-    ${lib.getExe pkgs.umbriel} config validate -c ${rawUmbrielConfig}
-    cp ${rawUmbrielConfig} $out
+    tmpdir="$(mktemp -d)"
+    cp ${rawUmbrielConfig} "$tmpdir/config.toml"
+    ln -s ${pkgs.umbriel}/share/umbriel/effects "$tmpdir/effects"
+    ${lib.getExe pkgs.umbriel} config validate -c "$tmpdir/config.toml"
+    cp "$tmpdir/config.toml" $out
   '';
 in
 {
@@ -720,6 +731,7 @@ in
           font_family = theme.fontFamily;
           clipboard_enabled = true;
           setup_wizard_enabled = false;
+          umbriel_audio_provider_enabled = true;
           greeter_sync = {
             auto_sync = true;
           };
@@ -897,6 +909,8 @@ in
       "sway/config".text = lib.mkForce swayConfigForNoctalia;
       "hypr/hyprland.conf".text = hyprlandConfigForNoctalia;
       "umbriel/config.toml".source = umbrielConfigForNoctalia;
+      "umbriel/effects/border/audio/shader.glsl".source =
+        "${pkgs.umbriel}/share/umbriel/effects/border/audio/shader.glsl";
     };
   };
 }
