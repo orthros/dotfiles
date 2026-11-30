@@ -466,7 +466,6 @@ let
     [keybinds]
     # Application & session bindings
     "Mod+Return" = { action = "spawn alacritty", repeat = false }
-    "Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
     "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
     "Mod+Shift+Q" = { action = "window-close", repeat = false }
     "Mod+Q" = { action = "window-close", repeat = false }
