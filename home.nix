@@ -8,6 +8,8 @@
     ./modules/theme
   ];
 
+  home.sessionVariables.EDITOR = lib.mkDefault "nvim";
+
   programs = {
     direnv = {
       enable = lib.mkDefault true;
