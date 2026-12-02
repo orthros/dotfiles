@@ -28,6 +28,270 @@ let
     '') cfg.outputScale
   );
 
+  formatTomlValue =
+    v:
+    if builtins.isBool v then
+      (if v then "true" else "false")
+    else if builtins.isInt v || builtins.isFloat v then
+      toString v
+    else if builtins.isString v then
+      builtins.toJSON v
+    else if builtins.isList v then
+      "[${lib.concatStringsSep ", " (map formatTomlValue v)}]"
+    else if builtins.isAttrs v then
+      "{ ${lib.concatStringsSep ", " (lib.mapAttrsToList (k: val: "${k} = ${formatTomlValue val}") v)} }"
+    else
+      throw "Unsupported TOML value type in dotfiles.desktop.umbriel.extraKeybinds";
+
+  defaultUmbrielKeybinds = {
+    # Application & session bindings
+    "Mod+Return" = {
+      action = "spawn alacritty";
+      repeat = false;
+    };
+    "Mod+D" = {
+      action = "spawn rofi -show run -theme oneorthros.rasi";
+      repeat = false;
+    };
+    "Mod+Shift+Q" = {
+      action = "window-close";
+      repeat = false;
+    };
+    "Mod+Q" = {
+      action = "window-close";
+      repeat = false;
+    };
+    "Mod+L" = {
+      action = "spawn noctalia msg session lock";
+      repeat = false;
+    };
+    "Mod+I" = {
+      action = "spawn google-chrome-stable --incognito";
+      repeat = false;
+    };
+    "Mod+G" = {
+      action = "spawn google-chrome-stable";
+      repeat = false;
+    };
+    "Mod+P" = {
+      action = "spawn noctalia msg panel-toggle clipboard";
+      repeat = false;
+    };
+
+    # Reload / exit / shortcuts inhibit
+    "Mod+Shift+C" = {
+      action = "config-reload";
+      repeat = false;
+    };
+    "Mod+Shift+R" = {
+      action = "config-reload";
+      repeat = false;
+    };
+    "Mod+Shift+E" = {
+      action = "session-quit";
+      repeat = false;
+    };
+    "Mod+Escape" = {
+      action = "session-quit";
+      repeat = false;
+    };
+    "Mod+Shift+Escape" = {
+      action = "shortcuts-inhibit-toggle";
+      allow_when_inhibited = true;
+      repeat = false;
+    };
+
+    # Focus navigation (matching Sway j/k/semicolon and arrow keys)
+    "Mod+J" = "window-focus-left";
+    "Mod+K" = "window-focus-down";
+    "Mod+semicolon" = "window-focus-right";
+    "Mod+Left" = "window-focus-left";
+    "Mod+Down" = "window-focus-down";
+    "Mod+Up" = "window-focus-up";
+    "Mod+Right" = "window-focus-right";
+
+    # Move workspace to monitor
+    "Mod+Shift+Left" = "workspace-move-to-output-left";
+    "Mod+Shift+Right" = "workspace-move-to-output-right";
+
+    # Move focused window (matching Sway Shift+j/k/l/semicolon and Shift+Down/Up)
+    "Mod+Shift+J" = "window-move-left";
+    "Mod+Shift+K" = "window-move-down";
+    "Mod+Shift+L" = "window-move-up";
+    "Mod+Shift+semicolon" = "window-move-right";
+    "Mod+Shift+Down" = "window-move-down";
+    "Mod+Shift+Up" = "window-move-up";
+
+    # Layout, split, and container bindings
+    "Mod+F" = {
+      action = "window-toggle-fullscreen";
+      repeat = false;
+    };
+    "Mod+M" = {
+      action = "window-toggle-maximize";
+      repeat = false;
+    };
+    "Mod+S" = {
+      action = "workspace-set-layout toggle dwindle scrolling master stacking";
+      repeat = false;
+    };
+    "Mod+W" = {
+      action = "column-toggle-tabbed";
+      repeat = false;
+    };
+    "Mod+E" = "layout-toggle-split";
+    "Mod+A" = "column-focus-tab-next";
+    "Mod+Comma" = "window-consume-left";
+    "Mod+Period" = "window-consume-right";
+    "Mod+O" = {
+      action = "overview-toggle";
+      repeat = false;
+    };
+
+    # Floating & focus mode toggle
+    "Mod+Shift+Space" = {
+      action = "window-toggle-floating";
+      repeat = false;
+    };
+    "Mod+Space" = {
+      action = "window-focus-switch-floating";
+      repeat = false;
+    };
+
+    # Switch to workspace 1-10
+    "Mod+1" = "workspace-switch 1";
+    "Mod+2" = "workspace-switch 2";
+    "Mod+3" = "workspace-switch 3";
+    "Mod+4" = "workspace-switch 4";
+    "Mod+5" = "workspace-switch 5";
+    "Mod+6" = "workspace-switch 6";
+    "Mod+7" = "workspace-switch 7";
+    "Mod+8" = "workspace-switch 8";
+    "Mod+9" = "workspace-switch 9";
+    "Mod+0" = "workspace-switch 10";
+
+    # Move focused container to workspace 1-10 (silently, matching Sway)
+    "Mod+Shift+1" = "window-move-to-workspace-silent 1";
+    "Mod+Shift+2" = "window-move-to-workspace-silent 2";
+    "Mod+Shift+3" = "window-move-to-workspace-silent 3";
+    "Mod+Shift+4" = "window-move-to-workspace-silent 4";
+    "Mod+Shift+5" = "window-move-to-workspace-silent 5";
+    "Mod+Shift+6" = "window-move-to-workspace-silent 6";
+    "Mod+Shift+7" = "window-move-to-workspace-silent 7";
+    "Mod+Shift+8" = "window-move-to-workspace-silent 8";
+    "Mod+Shift+9" = "window-move-to-workspace-silent 9";
+    "Mod+Shift+0" = "window-move-to-workspace-silent 10";
+
+    # Scratchpad (matching Sway Shift+minus and Shift+equal)
+    "Mod+Shift+minus" = {
+      action = "window-move-to-scratchpad";
+      repeat = false;
+    };
+    "Mod+Shift+equal" = {
+      action = "scratchpad-toggle";
+      repeat = false;
+    };
+
+    # Resize submap (matching Sway mode "resize")
+    "Mod+R" = {
+      action = "submap resize";
+      repeat = false;
+    };
+    "submap[resize],J" = "window-modify-primary-extent -0.05";
+    "submap[resize],K" = "window-modify-secondary-extent 0.05";
+    "submap[resize],L" = "window-modify-secondary-extent -0.05";
+    "submap[resize],semicolon" = "window-modify-primary-extent 0.05";
+    "submap[resize],Left" = "window-modify-primary-extent -0.05";
+    "submap[resize],Down" = "window-modify-secondary-extent 0.05";
+    "submap[resize],Up" = "window-modify-secondary-extent -0.05";
+    "submap[resize],Right" = "window-modify-primary-extent 0.05";
+    "submap[resize],Return" = "submap reset";
+    "submap[resize],Escape" = "submap reset";
+
+    # Audio, media, and brightness controls via Noctalia OSD
+    "XF86AudioRaiseVolume" = {
+      action = "spawn noctalia msg volume-up";
+      allow_when_locked = true;
+    };
+    "XF86AudioLowerVolume" = {
+      action = "spawn noctalia msg volume-down";
+      allow_when_locked = true;
+    };
+    "XF86AudioMute" = {
+      action = "spawn noctalia msg volume-mute";
+      allow_when_locked = true;
+      repeat = false;
+    };
+    "XF86AudioMicMute" = {
+      action = "spawn noctalia msg mic-mute";
+      allow_when_locked = true;
+      repeat = false;
+    };
+    "XF86AudioPlay" = {
+      action = "spawn noctalia msg media toggle";
+      allow_when_locked = true;
+      repeat = false;
+    };
+    "XF86AudioNext" = {
+      action = "spawn noctalia msg media next";
+      allow_when_locked = true;
+    };
+    "XF86AudioPrev" = {
+      action = "spawn noctalia msg media previous";
+      allow_when_locked = true;
+    };
+    "XF86MonBrightnessUp" = {
+      action = "spawn noctalia msg brightness-up";
+      allow_when_locked = true;
+    };
+    "XF86MonBrightnessDown" = {
+      action = "spawn noctalia msg brightness-down";
+      allow_when_locked = true;
+    };
+
+    # Screenshots via Noctalia
+    "Print" = {
+      action = "spawn noctalia msg screenshot-fullscreen";
+      repeat = false;
+    };
+    "Mod+Print" = {
+      action = "spawn noctalia msg screenshot-region";
+      repeat = false;
+    };
+    "Shift+Print" = {
+      action = "spawn noctalia msg screenshot-region";
+      repeat = false;
+    };
+
+    # Notification dismissal via Noctalia
+    "Ctrl+Space" = {
+      action = "spawn noctalia msg notification-clear-active";
+      repeat = false;
+    };
+    "Ctrl+Shift+Space" = {
+      action = "spawn noctalia msg notification-clear-history";
+      repeat = false;
+    };
+
+    # Mouse wheel workspace navigation
+    "Mod+WheelDown" = {
+      action = "workspace-next";
+      cooldown_ms = 150;
+    };
+    "Mod+WheelUp" = {
+      action = "workspace-previous";
+      cooldown_ms = 150;
+    };
+  };
+
+  mergedUmbrielKeybinds = lib.filterAttrs (_: v: v != null) (
+    defaultUmbrielKeybinds // cfg.umbriel.extraKeybinds
+  );
+
+  umbrielKeybindsToml = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList (k: v: "${builtins.toJSON k} = ${formatTomlValue v}") mergedUmbrielKeybinds
+  );
+
   paletteColors = {
     mError = theme.error;
     mHover = theme.surfaceHover;
@@ -119,7 +383,8 @@ let
         "# Notifications, idle, and lockscreen managed by Noctalia shell service"
       ]
       baseSwayConfig
-    + lib.optionalString (cfg.outputScale != { }) "\n${swayOutputScaleConfig}\n";
+    + lib.optionalString (cfg.outputScale != { }) "\n${swayOutputScaleConfig}\n"
+    + lib.optionalString (cfg.sway.extraConfig != "") "\n${cfg.sway.extraConfig}\n";
 
   hyprlandConfigForNoctalia = ''
     # Hyprland configuration matching Sway keybindings & Noctalia Shell integration
@@ -351,6 +616,7 @@ let
     bindm = $mod, mouse:273, resizewindow
     bind = $mod, mouse_down, workspace, e+1
     bind = $mod, mouse_up, workspace, e-1
+    ${lib.optionalString (cfg.hyprland.extraConfig != "") "\n${cfg.hyprland.extraConfig}\n"}
   '';
 
   rawUmbrielConfig = pkgs.writeText "umbriel-config.toml" ''
@@ -462,123 +728,7 @@ let
     default_extent_fraction = 0.5
 
     [keybinds]
-    # Application & session bindings
-    "Mod+Return" = { action = "spawn alacritty", repeat = false }
-    "Mod+D" = { action = "spawn rofi -show run -theme oneorthros.rasi", repeat = false }
-    "Mod+Shift+Q" = { action = "window-close", repeat = false }
-    "Mod+Q" = { action = "window-close", repeat = false }
-    "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
-    "Mod+I" = { action = "spawn google-chrome-stable --incognito", repeat = false }
-    "Mod+G" = { action = "spawn google-chrome-stable", repeat = false }
-    "Mod+P" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
-
-    # Reload / exit / shortcuts inhibit
-    "Mod+Shift+C" = { action = "config-reload", repeat = false }
-    "Mod+Shift+R" = { action = "config-reload", repeat = false }
-    "Mod+Shift+E" = { action = "session-quit", repeat = false }
-    "Mod+Escape" = { action = "session-quit", repeat = false }
-    "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-
-    # Focus navigation (matching Sway j/k/semicolon and arrow keys)
-    "Mod+J" = "window-focus-left"
-    "Mod+K" = "window-focus-down"
-    "Mod+semicolon" = "window-focus-right"
-    "Mod+Left" = "window-focus-left"
-    "Mod+Down" = "window-focus-down"
-    "Mod+Up" = "window-focus-up"
-    "Mod+Right" = "window-focus-right"
-
-    # Move workspace to monitor
-    "Mod+Shift+Left" = "workspace-move-to-output-left"
-    "Mod+Shift+Right" = "workspace-move-to-output-right"
-
-    # Move focused window (matching Sway Shift+j/k/l/semicolon and Shift+Down/Up)
-    "Mod+Shift+J" = "window-move-left"
-    "Mod+Shift+K" = "window-move-down"
-    "Mod+Shift+L" = "window-move-up"
-    "Mod+Shift+semicolon" = "window-move-right"
-    "Mod+Shift+Down" = "window-move-down"
-    "Mod+Shift+Up" = "window-move-up"
-
-    # Layout, split, and container bindings
-    "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-    "Mod+M" = { action = "window-toggle-maximize", repeat = false }
-    "Mod+S" = { action = "workspace-set-layout toggle dwindle scrolling master stacking", repeat = false }
-    "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
-    "Mod+E" = "layout-toggle-split"
-    "Mod+A" = "column-focus-tab-next"
-    "Mod+Comma" = "window-consume-left"
-    "Mod+Period" = "window-consume-right"
-    "Mod+O" = { action = "overview-toggle", repeat = false }
-
-    # Floating & focus mode toggle
-    "Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }
-    "Mod+Space" = { action = "window-focus-switch-floating", repeat = false }
-
-    # Switch to workspace 1-10
-    "Mod+1" = "workspace-switch 1"
-    "Mod+2" = "workspace-switch 2"
-    "Mod+3" = "workspace-switch 3"
-    "Mod+4" = "workspace-switch 4"
-    "Mod+5" = "workspace-switch 5"
-    "Mod+6" = "workspace-switch 6"
-    "Mod+7" = "workspace-switch 7"
-    "Mod+8" = "workspace-switch 8"
-    "Mod+9" = "workspace-switch 9"
-    "Mod+0" = "workspace-switch 10"
-
-    # Move focused container to workspace 1-10 (silently, matching Sway)
-    "Mod+Shift+1" = "window-move-to-workspace-silent 1"
-    "Mod+Shift+2" = "window-move-to-workspace-silent 2"
-    "Mod+Shift+3" = "window-move-to-workspace-silent 3"
-    "Mod+Shift+4" = "window-move-to-workspace-silent 4"
-    "Mod+Shift+5" = "window-move-to-workspace-silent 5"
-    "Mod+Shift+6" = "window-move-to-workspace-silent 6"
-    "Mod+Shift+7" = "window-move-to-workspace-silent 7"
-    "Mod+Shift+8" = "window-move-to-workspace-silent 8"
-    "Mod+Shift+9" = "window-move-to-workspace-silent 9"
-    "Mod+Shift+0" = "window-move-to-workspace-silent 10"
-
-    # Scratchpad (matching Sway Shift+minus and Shift+equal)
-    "Mod+Shift+minus" = { action = "window-move-to-scratchpad", repeat = false }
-    "Mod+Shift+equal" = { action = "scratchpad-toggle", repeat = false }
-
-    # Resize submap (matching Sway mode "resize")
-    "Mod+R" = { action = "submap resize", repeat = false }
-    "submap[resize],J" = "window-modify-primary-extent -0.05"
-    "submap[resize],K" = "window-modify-secondary-extent 0.05"
-    "submap[resize],L" = "window-modify-secondary-extent -0.05"
-    "submap[resize],semicolon" = "window-modify-primary-extent 0.05"
-    "submap[resize],Left" = "window-modify-primary-extent -0.05"
-    "submap[resize],Down" = "window-modify-secondary-extent 0.05"
-    "submap[resize],Up" = "window-modify-secondary-extent -0.05"
-    "submap[resize],Right" = "window-modify-primary-extent 0.05"
-    "submap[resize],Return" = "submap reset"
-    "submap[resize],Escape" = "submap reset"
-
-    # Audio, media, and brightness controls via Noctalia OSD
-    "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-    "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-    "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-    "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
-    "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-    "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-    "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-    "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-    "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
-
-    # Screenshots via Noctalia
-    "Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
-    "Mod+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-    "Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-
-    # Notification dismissal via Noctalia
-    "Ctrl+Space" = { action = "spawn noctalia msg notification-clear-active", repeat = false }
-    "Ctrl+Shift+Space" = { action = "spawn noctalia msg notification-clear-history", repeat = false }
-
-    # Mouse wheel workspace navigation
-    "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
-    "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+    ${umbrielKeybindsToml}
 
     # Window rules matching Sway/Hyprland configuration
     [[window_rule]]
@@ -669,6 +819,7 @@ let
     enabled = true
     delay_ms = 500
     action = "overview-open"
+    ${lib.optionalString (cfg.umbriel.extraConfig != "") "\n${cfg.umbriel.extraConfig}\n"}
   '';
 
   umbrielConfigForNoctalia = pkgs.runCommand "umbriel-config.toml" { } ''
@@ -695,6 +846,41 @@ in
       };
       description = "Per-output scale factor overrides applied across Umbriel, Sway, and Hyprland.";
     };
+
+    umbriel = {
+      extraKeybinds = lib.mkOption {
+        type = lib.types.attrsOf (
+          lib.types.nullOr (lib.types.either lib.types.str (lib.types.attrsOf lib.types.anything))
+        );
+        default = { };
+        example = {
+          "Mod+D" = {
+            action = "spawn noctalia msg panel-toggle launcher";
+            repeat = false;
+          };
+          "Mod+Escape" = null;
+        };
+        description = "Per-keybind overrides merged into Umbriel's `[keybinds]` table. Set a key to `null` to unbind a default binding.";
+      };
+
+      extraConfig = lib.mkOption {
+        type = lib.types.lines;
+        default = "";
+        description = "Extra raw TOML configuration appended to `umbriel/config.toml` (validated at build time by `umbriel config validate`).";
+      };
+    };
+
+    hyprland.extraConfig = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "Extra configuration lines appended to `hypr/hyprland.conf`.";
+    };
+
+    sway.extraConfig = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "Extra configuration lines appended to `sway/config`.";
+    };
   };
 
   config = lib.mkIf cfg.noctalia.enable {
@@ -715,15 +901,15 @@ in
 
     programs.noctalia = {
       enable = true;
-      package = pkgs.noctalia;
-      systemd.enable = true;
+      package = lib.mkDefault pkgs.noctalia;
+      systemd.enable = lib.mkDefault true;
 
       customPalettes.dotfiles = {
         dark = paletteColors;
         light = paletteColors;
       };
 
-      settings = {
+      settings = lib.mapAttrsRecursive (_: lib.mkDefault) {
         shell = {
           font_family = theme.fontFamily;
           clipboard_enabled = true;
@@ -784,10 +970,10 @@ in
 
     xdg.configFile = {
       "sway/config".text = lib.mkForce swayConfigForNoctalia;
-      "hypr/hyprland.conf".text = hyprlandConfigForNoctalia;
-      "umbriel/config.toml".source = umbrielConfigForNoctalia;
+      "hypr/hyprland.conf".text = lib.mkDefault hyprlandConfigForNoctalia;
+      "umbriel/config.toml".source = lib.mkDefault umbrielConfigForNoctalia;
       "umbriel/effects/border/audio/shader.glsl".source =
-        "${pkgs.umbriel}/share/umbriel/effects/border/audio/shader.glsl";
+        lib.mkDefault "${pkgs.umbriel}/share/umbriel/effects/border/audio/shader.glsl";
     };
   };
 }
