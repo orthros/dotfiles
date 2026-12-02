@@ -79,7 +79,6 @@ let
   swayConfigForNoctalia =
     builtins.replaceStrings
       [
-        "set $menu rofi -show run -theme oneorthros.rasi"
         "set $locker sh -c 'if command -v sway-lock-session >/dev/null 2>&1; then exec sway-lock-session; else exec swaylock; fi'"
         "bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ #increase sound volume"
         "bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- #decrease sound volume"
@@ -100,7 +99,6 @@ let
         "exec sh -c 'if ! systemctl --user cat sway-session.target >/dev/null 2>&1; then mako & swayidle -w timeout 300 \"swaylock\" timeout 600 \"swaymsg \\\"output * power off\\\"\" resume \"swaymsg \\\"output * power on\\\"\" before-sleep \"swaylock\" lock \"swaylock\" & fi'"
       ]
       [
-        "set $menu noctalia msg panel-toggle launcher"
         "set $locker noctalia msg session lock"
         "bindsym XF86AudioRaiseVolume exec noctalia msg volume-up"
         "bindsym XF86AudioLowerVolume exec noctalia msg volume-down"
@@ -130,7 +128,7 @@ let
 
     $mod = SUPER
     $term = alacritty
-    $menu = noctalia msg panel-toggle launcher
+    $menu = rofi -show run -theme oneorthros.rasi
     $locker = noctalia msg session lock
 
     # Synchronize Wayland session environment (systemd + D-Bus) and start noctalia
@@ -466,7 +464,7 @@ let
     [keybinds]
     # Application & session bindings
     "Mod+Return" = { action = "spawn alacritty", repeat = false }
-    "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+    "Mod+D" = { action = "spawn rofi -show run -theme oneorthros.rasi", repeat = false }
     "Mod+Shift+Q" = { action = "window-close", repeat = false }
     "Mod+Q" = { action = "window-close", repeat = false }
     "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
@@ -743,127 +741,7 @@ in
         };
 
         bar.default = {
-          position = "top";
-          enabled = true;
-          thickness = 30;
-          background_opacity = 0.0;
-          compositor_blur = false;
-          shadow = false;
-          border_width = 0.0;
-          radius = 0;
-          concave_edge_corners = false;
-          margin_ends = 0;
-          margin_edge = 4;
-          padding = 10;
-          widget_spacing = 8;
-
-          # Individual rounded bubble capsules per module matching Waybar style.scss
-          capsule = true;
-          capsule_fill = "surface_container";
-          capsule_foreground = "on_surface";
-          capsule_radius = 10.0;
-          capsule_padding = 12.0;
-          capsule_thickness = 0.88;
-          capsule_opacity = 1.0;
-
-          start = [ "workspaces" ];
-          center = [ "media" ];
-          end = [
-            "lock_keys"
-            "caffeine"
-            "volume"
-            "network"
-            "disk"
-            "cpu"
-            "memory"
-            "battery"
-            "clock"
-            "tray"
-          ];
-        };
-
-        widget = {
-          workspaces = {
-            style = "minimal";
-            show_labels = true;
-            label_source = "id";
-            hide_when_empty = true;
-            focused_color = "primary";
-            occupied_color = "on_surface_variant";
-            empty_color = "outline_variant";
-            urgent_color = theme.urgent;
-          };
-
-          media = {
-            artist_first = true;
-            max_length = 220;
-            hide_when_no_media = true;
-          };
-
-          lock_keys = {
-            display = "short";
-            show_caps_lock = true;
-            show_num_lock = false;
-            show_scroll_lock = false;
-            hide_when_off = true;
-          };
-
-          volume = {
-            device = "output";
-            show_glyph = true;
-            show_label = true;
-            mute_color = "outline_variant";
-          };
-
-          network = {
-            show_label = true;
-          };
-
-          disk = {
-            type = "sysmon";
-            stat = "disk_free";
-            path = "/";
-            visualization = "none";
-            show_glyph = true;
-            show_value = true;
-            glyph_position = "before";
-          };
-
-          cpu = {
-            type = "sysmon";
-            stat = "cpu_usage";
-            visualization = "none";
-            show_glyph = true;
-            show_value = true;
-            glyph_position = "after";
-          };
-
-          memory = {
-            type = "sysmon";
-            stat = "ram_pct";
-            visualization = "none";
-            show_glyph = true;
-            show_value = true;
-            glyph_position = "after";
-          };
-
-          battery = {
-            display_mode = "glyph";
-            show_label = true;
-            label_content = "percent";
-            device = "auto";
-          };
-
-          clock = {
-            format = "{:%Y-%m-%d %H:%M}";
-            tooltip_format = "{:%A, %B %d, %Y}";
-          };
-
-          tray = {
-            drawer = false;
-            hide_passive = true;
-            capsule_fill = theme.surfaceAlt;
-          };
+          position = "bottom";
         };
 
         notification = {

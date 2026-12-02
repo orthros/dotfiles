@@ -52,6 +52,7 @@
           brightnessctl # Backlight brightness control for Sway
           pavucontrol # PulseAudio / PipeWire volume control GUI for Waybar
           playerctl # MPRIS media player controller (used by Waybar custom/media)
+          rofi # Application launcher (Mod+D)
         ]
       )
       ++ lib.optionals config.dotfiles.jujutsu.enable [
