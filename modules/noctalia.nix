@@ -913,10 +913,26 @@ in
 
     programs.luciole.enable = lib.mkDefault true;
 
-    xdg.mimeApps = {
+    xdg = {
+      userDirs = {
+        enable = lib.mkDefault true;
+        setSessionVariables = lib.mkDefault true;
+      };
+
+      mimeApps = {
+        enable = lib.mkDefault true;
+        defaultApplications = {
+          "inode/directory" = lib.mkDefault [ "dev.noctalia.luciole.desktop" ];
+        };
+      };
+    };
+
+    dconf = {
       enable = lib.mkDefault true;
-      defaultApplications = {
-        "inode/directory" = lib.mkDefault [ "dev.noctalia.luciole.desktop" ];
+      settings = {
+        "org/gnome/desktop/interface" = {
+          color-scheme = lib.mkDefault "prefer-dark";
+        };
       };
     };
 
