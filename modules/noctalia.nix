@@ -899,6 +899,18 @@ in
       };
     };
 
+    # Skip starting noctalia.service if the compositor's native autostart
+    # (e.g. Umbriel) has already acquired the Wayland display instance lock,
+    # avoiding a 5x restart loop into start-limit-hit.
+    systemd.user.services.noctalia.Service.ExecCondition =
+      let
+        checkNoctaliaLock = pkgs.writeShellScript "noctalia-check-lock" ''
+          lockfile="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/noctalia-''${WAYLAND_DISPLAY:-wayland-0}.lock"
+          exec ${pkgs.util-linux}/bin/flock -n "$lockfile" true
+        '';
+      in
+      lib.mkDefault "${checkNoctaliaLock}";
+
     programs.luciole.enable = lib.mkDefault true;
 
     xdg.mimeApps = {
