@@ -23,7 +23,6 @@
         cliphist # CLipboard history
         cyme # Modern USB bus & topology viewer (replaces lsusb)
         difftastic # Structural AST diff tool
-        direnv # Per-directory environment loader
         duf # Modern df replacement
         dust # Modern du replacement
         fastfetch # System information fetcher
@@ -44,7 +43,6 @@
         tmux # Terminal multiplexer
         viddy # Modern watch command
         yazi # Terminal file explorer
-        zellij # Terminal workspace and multiplexer
       ])
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
         with pkgs;
