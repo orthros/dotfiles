@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796178181,
+        "narHash": "sha256-9NXsGQ6hqxlLcz931Dxh+2/hxryDnAssP6BaKGwuU3c=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "beb2c5449492bc6df0f36bccae3a3d4a2aa8312e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1793726008,
@@ -39,6 +59,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "luciole": "luciole",
         "nixpkgs": "nixpkgs",
         "vim-config": "vim-config"
       }

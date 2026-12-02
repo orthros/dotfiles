@@ -12,6 +12,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -20,6 +24,7 @@
       nixpkgs,
       home-manager,
       vim-config,
+      luciole,
       ...
     }:
     let
@@ -36,6 +41,7 @@
           modules = [
             ./home.nix
             vim-config.homeManagerModules.default
+            luciole.homeModules.default
             {
               home = {
                 inherit username homeDirectory stateVersion;
@@ -58,6 +64,7 @@
             imports = [
               ./home.nix
               vim-config.homeManagerModules.default
+              luciole.homeModules.default
             ];
           };
       };

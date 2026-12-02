@@ -899,6 +899,15 @@ in
       };
     };
 
+    programs.luciole.enable = lib.mkDefault true;
+
+    xdg.mimeApps = {
+      enable = lib.mkDefault true;
+      defaultApplications = {
+        "inode/directory" = lib.mkDefault [ "dev.noctalia.luciole.desktop" ];
+      };
+    };
+
     programs.noctalia = {
       enable = true;
       package = lib.mkDefault pkgs.noctalia;
