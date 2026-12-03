@@ -77,6 +77,10 @@ let
       action = "spawn noctalia msg panel-toggle clipboard";
       repeat = false;
     };
+    "Mod+C" = {
+      action = "spawn noctalia msg panel-toggle control-center";
+      repeat = false;
+    };
 
     # Reload / exit / shortcuts inhibit
     "Mod+Shift+C" = {
@@ -379,7 +383,7 @@ let
         "# Wallpaper managed by Noctalia shell service"
         "# Clipboard history managed by Noctalia shell service"
         ""
-        "bindsym $mod+p exec noctalia msg panel-toggle clipboard"
+        "bindsym $mod+p exec noctalia msg panel-toggle clipboard\nbindsym $mod+c exec noctalia msg panel-toggle control-center"
         "# Notifications, idle, and lockscreen managed by Noctalia shell service"
       ]
       baseSwayConfig
@@ -507,6 +511,7 @@ let
     bind = $mod, I, exec, google-chrome-stable --incognito
     bind = $mod, G, exec, google-chrome-stable
     bind = $mod, P, exec, noctalia msg panel-toggle clipboard
+    bind = $mod, C, exec, noctalia msg panel-toggle control-center
 
     # Reload / restart / exit
     bind = $mod SHIFT, C, exec, hyprctl reload
