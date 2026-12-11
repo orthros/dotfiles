@@ -74,11 +74,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787781220,
-        "narHash": "sha256-/YX7WvhB9kjCywi8Upbz0fKUr2ZjJvwKV7QuBCkurQo=",
+        "lastModified": 1796925091,
+        "narHash": "sha256-p4Y0WDGi5lJ8zbtbMrj3Fuil/XwSVYZ5uK1rAjRxXCA=",
         "owner": "orthros",
         "repo": ".vim",
-        "rev": "a1e31639c5bfc0209adc74782517adc90700c529",
+        "rev": "c44b718559f91ec8b5a142352e92cb2303a718d6",
         "type": "github"
       },
       "original": {
